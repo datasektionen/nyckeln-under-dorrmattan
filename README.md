@@ -61,6 +61,7 @@ Similarly to sso, also supports `pls_*`, `permissions`, and `picture` scopes.
     and returns user information based on the format. It also optionaly provides the users profile picture when supplied
     with the picture query parameter.
 - `GET /api/search`, takes a query, offset, limit, and year parameters. It can also optionaly supply the users profile picture.
+- `POST /api/nfc`, takes a json body with `kthid` and `nfc_id` and sets the nfc card id for the user. This is stored in memory and is not persisted to the yaml file.
 </details>
 
 <details>
@@ -105,6 +106,7 @@ users:
     family_name: Teknolog
     picture: https://thskth.se/wp-content/uploads/2023/06/ths-logo-bla-01-300x294-1.png
     thumbnail: https://thskth.se/wp-content/uploads/2019/12/ths-logo-svart-01.png
+    nfc_id: 00:00:00:00:00:00:00
     pls_permissions:
       sso:
         - admin
@@ -202,6 +204,7 @@ configs:
           family_name: Teknolog
           picture: https://thskth.se/wp-content/uploads/2023/06/ths-logo-bla-01-300x294-1.png
           thumbnail: https://thskth.se/wp-content/uploads/2019/12/ths-logo-svart-01.png
+          nfc_id: 00:00:00:00:00:00:00
           pls_permissions:
             sso:
               - admin
